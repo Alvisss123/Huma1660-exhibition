@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瓷上丹青：元明景德鎮瓷器的彩繪技藝與藝術表現｜線上展覽</title>
+  <style>
+    /* =========================================
+       博物館極簡視覺變數設定
+    ========================================= */
+    :root {
+      --bg-paper: #FAF8F5;        /* 溫潤宣紙白背景 */
+      --bg-card: #FFFFFF;         /* 展櫃純白底色 */
+      --bg-subtle: #F2EFE9;       /* 單元分隔與註釋底色 */
+      --text-main: #1F1E1C;       /* 墨色主文字（高對比） */
+      --text-muted: #5C5852;      /* 輔助說明文字 */
+      --accent-blue: #1D4E89;     /* 景德鎮青花鈷藍點綴色 */
+      --accent-red: #9E2A2B;      /* 礬紅印章點綴色 */
+      --border-light: #E2DDD5;    /* 細緻展線 */
+      --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================
+       頂部導覽列
+    ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 248, 245, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0.85rem 2rem;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+      font-weight: 500;
+    }
+
+    /* =========================================
+       展覽主視覺與標題區（Hero）
+    ========================================= */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .course-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      padding: 0.2rem 0.85rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .curators-hero {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       展覽導言 & 結語區塊
+    ========================================= */
+    .essay-section {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent-red);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .essay-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      margin-bottom: 1.75rem;
+      color: var(--text-main);
+    }
+
+    .essay-text p {
+      margin-bottom: 1.35rem;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    /* 三大觀察維度提示卡 */
+    .dimensions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .dimension-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent-blue);
+      padding: 1.25rem;
+    }
+
+    .dimension-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--accent-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .dimension-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* =========================================
+       單元分隔頁（Unit Header）
+    ========================================= */
+    .unit-banner {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 3.5rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .unit-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .unit-number {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .unit-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .unit-desc {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      max-width: 780px;
+      text-align: justify;
+    }
+
+    /* =========================================
+       展品展示容器（核心圖文並排設計）
+    ========================================= */
+    .gallery-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2rem 2rem 1rem;
+    }
+
+    .artwork-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 2.75rem;
+      margin-bottom: 3.5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* 左側圖像區：嚴格保留原圖比例，絕不拉伸裁切 */
+    .artwork-visuals {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .image-frame {
+      background-color: #F6F5F2;
+      border: 1px solid var(--border-light);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: auto;           /* 關鍵：保持原始長寬比 */
+      max-height: 520px;
+      object-fit: contain;    /* 關鍵：完整顯示原圖不裁切 */
+      display: block;
+      margin: 0 auto;
+    }
+
+    .image-caption {
+      margin-top: 0.75rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    /* 局部放大圖專屬樣式 */
+    .detail-frame {
+      background-color: #F9F8F6;
+      border: 1px dashed #C8C2B8;
+      padding: 1rem;
+    }
+
+    .detail-badge {
+      display: inline-block;
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.55rem;
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* 右側文字解說區 */
+    .artwork-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .artwork-index {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-red);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+
+    .artwork-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 1.15rem;
+      color: var(--text-main);
+    }
+
+    /* 博物館標準作品基本資料卡（Tombstone） */
+    .tombstone {
+      background-color: var(--bg-paper);
+      border-left: 3px solid var(--accent-blue);
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .tombstone strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .tombstone a {
+      color: var(--accent-blue);
+      text-decoration: underline;
+    }
+
+    .artwork-essay p {
+      font-size: 1rem;
+      margin-bottom: 1.1rem;
+      text-align: justify;
+      color: var(--text-main);
+    }
+
+    /* 佔位符提示框（放上真實圖片後可刪除背景色） */
+    .placeholder-box {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding: 1.5rem;
+      border: 1px dashed #BDB7AE;
+      background-color: #EFECE6;
+    }
+
+    /* =========================================
+       參考資料與策展團隊分工頁尾
+    ========================================= */
+    .footer-section {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      padding: 4rem 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .footer-inner h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .ref-list {
+      margin-left: 1.25rem;
+      margin-bottom: 3rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .ref-list li {
+      margin-bottom: 0.65rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .team-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      padding: 1.15rem;
+    }
+
+    .team-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--accent-blue);
+      margin-bottom: 0.35rem;
+    }
+
+    .team-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .copyright-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* =========================================
+       響應式螢幕適配（手機與平板）
+    ========================================= */
+    @media (max-width: 900px) {
+      .artwork-card {
+        grid-template-columns: 1fr;
+        padding: 1.75rem;
+        gap: 2rem;
+      }
+      .dimensions-grid {
+        grid-template-columns: 1fr;
+      }
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h1 {
+        font-size: 1.95rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="nav-brand">瓷上丹青｜線上特展</a>
+      <div class="nav-links">
+        <a href="#intro">展覽導言</a>
+        <a href="#unit-1">第一單元：釉下青花</a>
+        <a href="#unit-2">第二單元：鬥彩填彩</a>
+        <a href="#unit-3">第三單元：五彩擴張</a>
+        <a href="#conclusion">展覽結語</a>
+        <a href="#references">參考資料與團隊</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 展覽主標題區 -->
+  <header id="top" class="hero">
+    <span class="course-tag">HUMA 1660 中國藝術導論｜期末線上策展專題</span>
+    <h1>瓷上丹青</h1>
+    <p class="hero-subtitle">元明景德鎮瓷器的彩繪技藝與藝術表現</p>
+    <p class="curators-hero">
+      策展團隊：【請填入四位組員姓名，例如：陳大文、李小明、張美玲、詹柏旻】
+    </p>
+  </header>
+
+  <!-- 展覽導言（已填入修訂定稿：436 字） -->
+  <section id="intro" class="essay-section">
+    <span class="section-label">Introduction</span>
+    <h2>展覽導言</h2>
+    <div class="essay-text">
+      <p>
+        元明兩代是景德鎮彩瓷技藝與審美蓬勃發展的關鍵時期。從高溫一次燒成的釉下青花，到結合高溫青花與低溫釉上彩的鬥彩，再到釉上彩料更趨自由的五彩，彩繪技術的革新不斷為工匠開拓新的藝術表現空間。本展精選八件元代至明萬曆時期的景德鎮瓷器，不以單一線性演進的視角看待技法更迭，而是聚焦於工匠如何善用不同技藝的特性，進行視覺設計與藝術創造。
+      </p>
+      <p>
+        展覽圍繞三個核心視覺維度展開觀察：<strong>線條邊界</strong>如何界定物象輪廓、<strong>留白比例</strong>如何調節畫面呼吸感，以及<strong>色彩分佈</strong>如何營造視覺重心。觀眾將看到，青花、鬥彩與五彩在明代不僅長期並存，新技法的出現也並非必然走向繁縟。除了彩繪工藝本身的限制與可能，器物的造型、體量大小與裝飾題材，同樣深刻影響著工匠的構圖抉擇——掌中把玩的微形杯盞適合精微克制的點綴，大型瓶罐與大盤則需要更強烈的色塊與飽滿紋飾來支撐器表張力。透過並置對照，本展邀請觀眾細察瓷器表面的線色對話，體會技術創新與藝術表現之間的微妙互動。
+      </p>
+    </div>
+
+    <!-- 三大觀看維度導覽卡（輔助觀眾理解） -->
+    <div class="dimensions-grid">
+      <div class="dimension-card">
+        <h3>一、線條邊界</h3>
+        <p>觀察物象輪廓是由釉下鈷料筆觸界定、青花勾框限制填彩，抑或由釉上彩料直接勾勒。</p>
+      </div>
+      <div class="dimension-card">
+        <h3>二、留白比例</h3>
+        <p>留意器表潔白釉面的保留程度，思考留白如何調節視覺呼吸感並呼應器型大小與題材。</p>
+      </div>
+      <div class="dimension-card">
+        <h3>三、色彩分佈</h3>
+        <p>比較單色濃淡渲染、局部克制點綴，與大面積濃烈鋪陳所營造的不同視覺重心。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       第一單元：第 1–2 件
+  ========================================================= -->
+  <div id="unit-1" class="unit-banner">
+    <div class="unit-inner">
+      <div class="unit-number">UNIT 01｜第一單元</div>
+      <h2 class="unit-title">單色韻律與空間經營——釉下青花的線描基礎</h2>
+      <p class="unit-desc">
+        釉下青花以鈷料在胎體直接繪畫，再罩透明釉高溫燒成。在沒有多種色彩輔助的情況下，工匠完全依賴筆觸線條的粗細與鈷料濃淡來塑造物象邊界。本單元對比元代扁壺與明宣德大盤，展現單一青花如何在繁密與疏朗之間靈活調節白釉留白。
+      </p>
+    </div>
+  </div>
+
+  <main class="gallery-container">
+
+    <!-- 第 1 件展品 -->
+    <article class="artwork-card" id="item-1">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <!-- 替換 src 為真實圖片檔名，例如 images/item1_full.jpg -->
+          <img src="images/item1_full.jpg" alt="元 青花蓮池紋扁壺 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 01 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item1_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 1-1：元 景德鎮窯青花蓮池紋扁壺（全圖）。圖片來源：紐約大都會藝術博物館官網。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item1_detail.jpg" alt="元 青花蓮池紋扁壺 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 01 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item1_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 1-2（局部）：器腹蓮瓣與水波紋飾細節。注意工匠如何以鈷料濃淡變化與花瓣間的白釉留白區分前後層次。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 01</div>
+        <h3 class="artwork-title">元 青花蓮池紋扁壺</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>元代（14 世紀中葉）<br />
+          <strong>媒材：</strong>瓷、釉下青花<br />
+          <strong>尺寸：</strong>【請依大都會官網核對填入，如：高 XX cm】<br />
+          <strong>收藏機構：</strong>紐約大都會藝術博物館（The Metropolitan Museum of Art），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Met Collection</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 1 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 說明扁壺寬闊扁平的器型適合多層次構圖，破除「早期青花必定簡略」的誤解；2. 分析純以釉下鈷料筆觸界定蓮花、水禽與水波的線條邊界；3. 說明雖然整體紋飾繁密，但蓮瓣內部與水波之間仍透過精準的白釉留白維持層次清晰；4. 總結單色青花如何透過濃淡分水營造豐富的色彩層次感。】</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 第 2 件展品 -->
+    <article class="artwork-card" id="item-2">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item2_full.jpg" alt="明 宣德 青花龍紋盤 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 02 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item2_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 2-1：明 宣德 景德鎮窯青花龍紋盤（全圖）。圖片來源：紐約大都會藝術博物館官網。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item2_detail.jpg" alt="明 宣德 青花龍紋盤 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 02 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item2_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 2-2（局部）：盤心游龍細節。可清楚看見進口鈷料燒成後的濃豔發色與自然暈散的「鐵鏽斑」質感。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 02</div>
+        <h3 class="artwork-title">明 宣德 青花龍紋盤</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 宣德（1426–1435）<br />
+          <strong>媒材：</strong>瓷、釉下青花<br />
+          <strong>尺寸：</strong>【請依大都會官網核對填入】<br />
+          <strong>收藏機構：</strong>紐約大都會藝術博物館（The Metropolitan Museum of Art），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Met Collection</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 2 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 與第 1 件元代扁壺對比——同樣是單色釉下青花，宣德官窯大盤卻展現出截然不同的「疏朗留白」美學；2. 分析盤心開闊平坦的器型如何襯托游龍的矯健線條；3. 觀察鈷料筆觸剛勁有力、濃淡有致，大量瑩潤白釉作為背景呼吸空間，使青花色澤更顯深邃凝重，並為展覽終章（第 8 件萬曆五彩龍鳳盤）埋下對照伏筆。】</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- =========================================================
+       第二單元：第 3–6 件
+  ========================================================= -->
+  <div id="unit-2" class="unit-banner">
+    <div class="unit-inner">
+      <div class="unit-number">UNIT 02｜第二單元</div>
+      <h2 class="unit-title">青花為骨、彩料為肉——鬥彩的精微填彩與時代風尚</h2>
+      <p class="unit-desc">
+        鬥彩先以釉下青花勾勒完整輪廓，燒成後再於線框內填塗釉上彩料二次入窯，形成「青花定界、彩料填色」的精密結構。本單元聚焦於小型杯盞，既比較成化朝青花與鬥彩的表現差異，亦透過成化與嘉靖兩件嬰戲杯，揭示同一技法在不同時代審美下的風格轉變。
+      </p>
+    </div>
+  </div>
+
+  <main class="gallery-container">
+
+    <!-- 第 3 件展品 -->
+    <article class="artwork-card" id="item-3">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item3_full.jpg" alt="明 成化 青花竹松梅紋高足杯 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 03 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item3_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 3-1：明 成化 景德鎮窯青花竹松梅紋高足杯（全圖）。圖片來源：紐約大都會藝術博物館官網。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item3_detail.jpg" alt="明 成化 青花竹松梅紋高足杯 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 03 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item3_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 3-2（局部）：杯壁歲寒三友紋細節。可見成化青花特有的淡雅發色與纖細流暢的線描筆法。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 03</div>
+        <h3 class="artwork-title">明 成化 青花竹松梅紋高足杯</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 成化（1465–1487）<br />
+          <strong>媒材：</strong>瓷、釉下青花<br />
+          <strong>尺寸：</strong>【請依大都會官網核對填入】<br />
+          <strong>收藏機構：</strong>紐約大都會藝術博物館（The Metropolitan Museum of Art），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Met Collection</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 3 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 作為成化鬥彩的「同朝青花參照組」，說明成化時期青花與鬥彩並存，且共有清雅克制的審美基調；2. 結合高足杯小巧玲瓏的器型與「歲寒三友」文人題材，說明為何工匠選擇極細的淡藍線條勾勒松竹梅，並保留大面積潔白釉面，呈現出宛如紙本小品的含蓄氣韻。】</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 第 4 件展品 -->
+    <article class="artwork-card" id="item-4">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item4_full.jpg" alt="明 成化 鬥彩雞缸杯 全圖" onerror="this.style.display='none'; this.nextElementSibling.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 04 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item4_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 4-1：明 成化 景德鎮窯鬥彩雞缸杯（全圖）。圖片來源：國立故宮博物院典藏資料檢索系統（故瓷005192）。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item4_detail.jpg" alt="明 成化 鬥彩雞缸杯 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 04 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item4_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 4-2（局部）：公雞、母雞與雛雞細節。注意釉下淡青花勾勒出的細緻輪廓線，以及釉上紅、黃、綠與無光澤「姹紫」彩料在線框內的填塗效果。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 04</div>
+        <h3 class="artwork-title">明 成化 鬥彩雞缸杯</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 成化（1465–1487）<br />
+          <strong>媒材：</strong>瓷、釉下青花、釉上彩（鬥彩）<br />
+          <strong>尺寸：</strong>【請依台北故宮官網核對填入，如：高 3.8 cm，口徑 8.3 cm】<br />
+          <strong>收藏機構：</strong>國立故宮博物院（台北），館藏號：故瓷005192<br />
+          <strong>官方頁面：</strong><a href="https://digitalarchive.npm.gov.tw/Collection" target="_blank" rel="noopener">國立故宮博物院典藏網</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 4 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 強調杯體僅掌心大小，適合近距離賞玩；2. 詳細拆解「青花勾線＋釉上填彩」的邊界關係——所有紅、黃、綠、姹紫彩料皆嚴格受限於青花線框內，僅在少數筆觸處略帶手工韻味；3. 分析色彩分佈：所有濃豔色彩皆集中於杯壁下半部的子母雞與山石牡丹，上半部保留大量潔白釉面，達成「色彩豐富卻極度輕盈」的視覺平衡。】</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 第 5 件展品 -->
+    <article class="artwork-card" id="item-5">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item5_full.jpg" alt="明 成化 鬥彩嬰戲圖杯 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 05 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item5_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 5-1：明 成化 景德鎮窯鬥彩嬰戲圖杯（全圖）。圖片來源：國立故宮博物院典藏資料檢索系統。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item5_detail.jpg" alt="明 成化 鬥彩嬰戲圖杯 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 05 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item5_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 5-2（局部）：孩童嬉戲細節。可見人物身形比例嬌小，青花輪廓線纖細柔和，人物之間留有充裕的白釉空間。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 05</div>
+        <h3 class="artwork-title">明 成化 鬥彩嬰戲圖杯</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 成化（1465–1487）<br />
+          <strong>媒材：</strong>瓷、釉下青花、釉上彩（鬥彩）<br />
+          <strong>尺寸：</strong>【請依台北故宮官網核對填入】<br />
+          <strong>收藏機構：</strong>國立故宮博物院（台北），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://digitalarchive.npm.gov.tw/Collection" target="_blank" rel="noopener">國立故宮博物院典藏網</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 5 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 作為第 6 件嘉靖嬰戲杯的「直接對照組」；2. 觀察同樣在小型杯盞上表現熱鬧的「嬰戲」題材，成化工匠依然維持纖細的青花線條與克制的紅綠填彩，孩童比例嬌小、分布疏朗，庭院山石與人物之間留白充裕，使熱鬧題材呈現出寧靜雅緻的節奏。】</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 第 6 件展品 -->
+    <article class="artwork-card" id="item-6">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item6_full.jpg" alt="明 嘉靖 鬥彩嬰戲圖杯 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 06 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item6_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 6-1：明 嘉靖 景德鎮窯鬥彩嬰戲圖杯（全圖）。圖片來源：國立故宮博物院典藏資料檢索系統。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item6_detail.jpg" alt="明 嘉靖 鬥彩嬰戲圖杯 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 06 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item6_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 6-2（局部）：嘉靖嬰戲人物細節。對比圖 5-2，可見青花輪廓線明顯變粗硬，人物比例放大，衣飾填彩更為濃豔飽滿。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 06</div>
+        <h3 class="artwork-title">明 嘉靖 鬥彩嬰戲圖杯</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 嘉靖（1522–1566）<br />
+          <strong>媒材：</strong>瓷、釉下青花、釉上彩（鬥彩）<br />
+          <strong>尺寸：</strong>【請依台北故宮官網核對填入】<br />
+          <strong>收藏機構：</strong>國立故宮博物院（台北），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://digitalarchive.npm.gov.tw/Collection" target="_blank" rel="noopener">國立故宮博物院典藏網</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 6 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 本展關鍵比較點——與第 5 件「技法相同（皆為鬥彩）、器型相近、題材相同（皆為嬰戲）」，卻展現截然不同的視覺面貌；2. 具體指出嘉靖時期青花勾線更粗重、孩童身形比例變大、衣飾與庭園填彩更加濃烈飽滿，原本開闊的留白比例大幅縮減；3. 說明即使在同一技法框架下，時代審美趣味的轉變仍會重塑線條、留白與色彩的關係。】</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- =========================================================
+       第三單元：第 7–8 件
+  ========================================================= -->
+  <div id="unit-3" class="unit-banner">
+    <div class="unit-inner">
+      <div class="unit-number">UNIT 03｜第三單元</div>
+      <h2 class="unit-title">超越線框的色彩張力——五彩的鋪陳與大器氣度</h2>
+      <p class="unit-desc">
+        當彩繪突破「凡色皆須青花勾勒」的限制，釉上紅、黃、綠彩得以直接勾線並大面積平塗，青花則轉為局部色彩點綴。本單元選取嘉靖大罐與萬曆大盤，呈現釉上彩料如何配合大型器物的飽滿體量與吉祥題材，創造出色彩濃烈、留白緊湊的華麗視覺效果。
+      </p>
+    </div>
+  </div>
+
+  <main class="gallery-container">
+
+    <!-- 第 7 件展品 -->
+    <article class="artwork-card" id="item-7">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item7_full.jpg" alt="明 嘉靖 五彩鯉魚蓮池紋罐 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 07 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item7_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 7-1：明 嘉靖 景德鎮窯五彩鯉魚蓮池紋罐（全圖）。圖片來源：紐約大都會藝術博物館官網。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item7_detail.jpg" alt="明 嘉靖 五彩鯉魚蓮池紋罐 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 07 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item7_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 7-2（局部）：金紅鯉魚與水草細節。注意魚身輪廓與魚鱗直接以釉上礬紅勾繪，不再依賴釉下青花線框，青花僅用於局部水草與山石。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 07</div>
+        <h3 class="artwork-title">明 嘉靖 五彩鯉魚蓮池紋罐</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 嘉靖（1522–1566）<br />
+          <strong>媒材：</strong>瓷、釉下青花、釉上彩（五彩）<br />
+          <strong>尺寸：</strong>【請務必依大都會官網核對確切尺寸與官方品名】<br />
+          <strong>收藏機構：</strong>紐約大都會藝術博物館（The Metropolitan Museum of Art），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Met Collection</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 7 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 指出工藝與邊界的根本轉變——釉上礬紅與金黃彩料直接勾線塗色，青花不再主導所有輪廓，而是退為與紅、黃、綠並列的局部色塊（水草、荷葉局部）；2. 結合大罐碩大圓渾的器型與「魚藻蓮池」的豐饒寓意，說明滿密鋪陳、留白極少的構圖如何適應大型陳設器的遠距離視覺張力。】</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 第 8 件展品 -->
+    <article class="artwork-card" id="item-8">
+      <div class="artwork-visuals">
+        <div class="image-frame">
+          <img src="images/item8_full.jpg" alt="明 萬曆 五彩龍鳳紋盤 全圖" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none;">
+            <strong>【展品 08 主圖佔位】</strong>
+            <span>請將圖片命名為 <code>images/item8_full.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 8-1：明 萬曆 景德鎮窯五彩龍鳳紋盤（全圖）。圖片來源：紐約大都會藝術博物館官網。</p>
+        </div>
+
+        <div class="detail-frame">
+          <span class="detail-badge">局部細節放大</span>
+          <img src="images/item8_detail.jpg" alt="明 萬曆 五彩龍鳳紋盤 局部" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="placeholder-box" style="display:none; min-height:160px;">
+            <strong>【展品 08 局部圖佔位】</strong>
+            <span>請將局部裁切圖命名為 <code>images/item8_detail.jpg</code></span>
+          </div>
+          <p class="image-caption">圖 8-2（局部）：龍鳳與纏枝花卉細節。紅、綠、黃三色濃烈交錯，釉上彩直接勾勒紋飾，留白被壓縮至最低限度。</p>
+        </div>
+      </div>
+
+      <div class="artwork-info">
+        <div class="artwork-index">EXHIBIT 08</div>
+        <h3 class="artwork-title">明 萬曆 五彩龍鳳紋盤</h3>
+        <div class="tombstone">
+          <strong>年代：</strong>明 萬曆（1573–1620）<br />
+          <strong>媒材：</strong>瓷、釉下青花、釉上彩（五彩）<br />
+          <strong>尺寸：</strong>【請依大都會官網核對填入】<br />
+          <strong>收藏機構：</strong>紐約大都會藝術博物館（The Metropolitan Museum of Art），館藏號：【請填入館藏號】<br />
+          <strong>官方頁面：</strong><a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">The Met Collection</a>
+        </div>
+        <div class="artwork-essay">
+          <p>【請在此貼上第 8 件展品介紹正文，嚴格控制在 400–500 字之間。】</p>
+          <p>【寫作提示：1. 作為展覽終章，直接與第 2 件「明宣德青花龍紋盤」形成首尾呼應——同樣是皇家大盤與神獸題材，兩者卻呈現截然相反的空間策略；2. 分析萬曆五彩如何以釉上紅、綠、黃為主導，青花僅作局部點綴，龍鳳與花卉幾乎填滿整個盤面，留白極度緊湊，將五彩華麗繁縟的色彩表現力推向極致。】</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- =========================================================
+       展覽結語（已填入修訂定稿：258 字）
+  ========================================================= -->
+  <section id="conclusion" class="essay-section">
+    <span class="section-label">Conclusion</span>
+    <h2>展覽結語</h2>
+    <div class="essay-text">
+      <p>
+        回顧這八件跨越元明兩代的景德鎮瓷器，彩繪技藝的發展並非簡單的「由簡入繁」，而是一場工匠不斷探索媒材邊界的藝術實踐。從元代青花的濃密層次與宣德青花的疏朗留白，到成化鬥彩在微型杯盞上的精準填彩與嘉靖鬥彩的飽滿轉向，再到嘉靖、萬曆五彩打破青花線框後的濃豔鋪陳，每一種技法都為線條邊界、留白比例與色彩分佈提供了獨特的解決方案。
+      </p>
+      <p>
+        技藝的革新提供了畫筆與顏料，但真正決定器物面貌的，仍是工匠對器型尺寸、題材意涵與時代審美的敏銳回應。當我們學會從這些視覺細節切入觀看，每一件古陶瓷便不再只是靜止的文物，而是凝聚著技術智慧與造物美學的立體畫卷。
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       參考資料與策展團隊分工
+  ========================================================= -->
+  <footer id="references" class="footer-section">
+    <div class="footer-inner">
+      <h2>參考資料與館藏來源</h2>
+      <ol class="ref-list">
+        <li>國立故宮博物院，〈典藏資料檢索系統〉（第 4、5、6 件展品圖像與基本資料來源），網址：<a href="https://digitalarchive.npm.gov.tw/Collection" target="_blank" rel="noopener">https://digitalarchive.npm.gov.tw/Collection</a>。</li>
+        <li>紐約大都會藝術博物館（The Metropolitan Museum of Art），〈Collection Search〉（第 1、2、3、7、8 件展品圖像與基本資料來源），網址：<a href="https://www.metmuseum.org/art/collection" target="_blank" rel="noopener">https://www.metmuseum.org/art/collection</a>。</li>
+        <li>The Metropolitan Museum of Art, <em>Embracing Color: Enamel in Chinese Decorative Arts, 1300–1900</em> (Online Exhibition), <a href="https://www.metmuseum.org/exhibitions/embracing-color" target="_blank" rel="noopener">https://www.metmuseum.org/exhibitions/embracing-color</a>.</li>
+        <li>國立故宮博物院，《【請填入你們參考的台北故宮出版物完整書名，例如：明代成化官窯瓷器特展圖錄】》，台北：國立故宮博物院，【出版年份】。</li>
+      </ol>
+
+      <h2>策展團隊與主要分工</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <h4>組員一：【姓名】</h4>
+          <p>策展主題構思、展覽導言與結語撰寫、第 1–2 件展品分析。</p>
+        </div>
+        <div class="team-card">
+          <h4>組員二：【姓名】</h4>
+          <p>第 3–4 件展品分析、台北故宮高清圖像與局部細節裁切整理。</p>
+        </div>
+        <div class="team-card">
+          <h4>組員三：【姓名】</h4>
+          <p>第 5–6 件展品分析、大都會博物館藏品基本資料與引用核對。</p>
+        </div>
+        <div class="team-card">
+          <h4>組員四：【姓名】</h4>
+          <p>第 7–8 件展品分析、全站文字統整校對與線上展覽網頁製作。</p>
+        </div>
+      </div>
+
+      <p class="copyright-note">
+        本網頁為香港科技大學 HUMA 1660《中國藝術導論》（2026 年秋季學期）課程期末小組作業，所有文物圖像版權均歸原收藏博物館所有，僅作教學與學術研究展示用途。
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
